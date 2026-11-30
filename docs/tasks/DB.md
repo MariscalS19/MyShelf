@@ -10,11 +10,11 @@ Definir y mantener el **contrato de datos** de **MyShelf** en **PostgreSQL**, as
 
 ## Tareas y guía de trabajo
 * [ ] **Modelar las tablas núcleo en PostgreSQL:**
-  * [ ] `grupos`: `id`, `nombre`, `tipo` (*familiar*, *personal*, *fitness*, etc.), `codigo_invitacion`.
-  * [ ] `usuarios`: `id`, `nombre` (sin vincular a un solo grupo).
-  * [ ] `miembros_grupo`: `id`, `usuario_id`, `grupo_id`, `rol` (relación muchos a muchos N:M).
-  * [ ] `items_mandado_inventario`: `id`, `grupo_id`, `agregado_por_id`, `nombre`, `categoria`, `estado` (`pendiente`, `comprado`, `en_inventario`), `cantidad`, `precio_estimado`, `precio_pagado`, `fecha_caducidad`, `imagen_url`, `detalles` (`JSONB`), `creado_en`.
-  * [ ] *(Opcional)* `catalogo_base`: `id`, `nombre`, `categoria_sugerida`, `unidad_sugerida`, `imagen_default_url` para sugerencias al capturar ítems.
+  * `grupos`: `id`, `nombre`, `tipo`, `codigo_invitacion`, `creado_en`.
+  * `usuarios`: `id`, `nombre`, `creado_en`.
+  * `miembros_grupo`: `id`, `usuario_id`, `grupo_id`, `rol`; relación N:M con unicidad por usuario y grupo.
+  * `items_mandado_inventario`: `id`, `grupo_id`, `agregado_por_id`, `nombre`, `categoria`, `estado`, `cantidad`, `precio_estimado`, `precio_pagado`, `fecha_caducidad`, `imagen_url`, `detalles` (`JSONB`), `creado_en`, `comprado_en`, `consumido_en`.
+  * `catalogo_base`: modelo opcional para sugerencias (`id`, `nombre`, `categoria_sugerida`, `unidad_sugerida`, `imagen_default_url`); actualmente el seed inserta datos, pero no hay endpoints de catálogo.
 * [ ] **Aplicar reglas obligatorias de datos:**
   * [ ] Filtrar toda consulta de ítems o métricas por `grupo_id` para evitar mezclar información entre grupos.
   * [ ] Usar tipos numéricos exactos (`NUMERIC` / `Decimal`) para montos y evitar *float* binario en sumas o cálculos.
