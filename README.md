@@ -18,6 +18,7 @@ Plataforma web colaborativa para gestionar listas de mandado, inventario y gasto
   - [Especificaciones y lista de tareas por área](#especificaciones-y-lista-de-tareas-por-área)
   - [Roles, flujo de trabajo en Git y convenciones](#roles-flujo-de-trabajo-en-git-y-convenciones)
   - [Guía de instalación y ejecución local](#guía-de-instalación-y-ejecución-local)
+    - [Requisitos previos](#requisitos-previos)
     - [1. Clonar y preparar el repositorio](#1-clonar-y-preparar-el-repositorio)
     - [2. Backend (FastAPI)](#2-backend-fastapi)
     - [3. Frontend (Next.js)](#3-frontend-nextjs)
@@ -57,6 +58,7 @@ MyShelf/
 ├── .gitignore
 ├── README.md
 ├── docs/
+│   ├── Analisis.md              # Métricas y uso del dashboard de análisis
 │   └── tasks/                   # Guías de trabajo por área (API, Backend, DB, Documentación, Frontend)
 ├── frontend/                    # Aplicación web en Next.js
 │   ├── .env.example             # Plantilla de variables del frontend (ej. NEXT_PUBLIC_API_URL)
@@ -115,7 +117,9 @@ Cualquier otra transición responde `400`. Si se compra sin capturar precio, el 
 
 ## Especificaciones y lista de tareas por área
 
-El detalle específico de cada eje se documenta en `docs/tasks/` (`API.md`, `Backend.md`, `DB.md`, `Documentación.md` y `Frontend.md`):
+El detalle específico de cada eje se documenta en `docs/tasks/` (`API.md`, `Backend.md`, `DB.md`, `Documentacion.md` y `Frontend.md`):
+
+El significado de las métricas y el funcionamiento del dashboard de análisis se describen en [docs/Analisis.md](docs/Analisis.md).
 
 1. **DB y Datos:** Modelar las tablas núcleo en PostgreSQL, aplicar las reglas de `grupo_id`, `NUMERIC` y `JSONB`, y preparar datos semilla/pruebas para validar consultas y agregaciones.
 2. **Backend:** Configurar `.venv`, `core/config.py` y `core/database.py`, definir modelos y esquemas Pydantic (`Create`, `Update`, `Out`), y aislar la lógica de negocio (cambios de estado, validaciones, caducidades y métricas) en `services/`.
@@ -135,6 +139,18 @@ El detalle específico de cada eje se documenta en `docs/tasks/` (`API.md`, `Bac
 ---
 
 ## Guía de instalación y ejecución local
+
+### Requisitos previos
+
+Antes de comenzar, instala Python, Node.js (incluye npm) y PostgreSQL. pgAdmin 4 es opcional y facilita administrar PostgreSQL.
+
+Comprueba que Python, Node.js y npm estén disponibles en la terminal:
+
+```bash
+python --version
+node --version
+npm --version
+```
 
 ### 1. Clonar y preparar el repositorio
 ```bash

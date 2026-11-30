@@ -6,7 +6,7 @@ Construir la interfaz web *mobile-first* de **MyShelf** con **Next.js (App Route
 ## Cómo se complementa con las demás áreas
 * **Con API y Backend:** Consume los *endpoints* HTTP de FastAPI de forma desacoplada a través de `frontend/src/services/` y tipa las respuestas en `frontend/src/types/`, delegando al backend la validación, persistencia y cálculos.
 * **Con DB y Datos:** Trabaja siempre sobre el `grupo_id` activo, refleja los estados (`pendiente`, `comprado`, `en_inventario`) y muestra campos de `detalles` (`JSONB`) y montos sin errores de redondeo en el cliente.
-* **Con Documentación:** Sigue la estructura de `frontend/src/`, las variables de entorno (como `NEXT_PUBLIC_API_URL`) y las convenciones acordadas en el repositorio.
+* **Con Documentación:** Sigue la estructura de `frontend/src/`, la variable `NEXT_PUBLIC_API_URL` de `frontend/.env.example` y las convenciones acordadas en el repositorio. Si no se define, el cliente usa `http://127.0.0.1:8000`.
 
 ## Tareas y guía de trabajo
 * [ ] **Configurar base y entorno:** Levantar Next.js en `http://localhost:3000`, configurar `NEXT_PUBLIC_API_URL` a partir de `.env.example` y verificar la comunicación sin bloqueos de CORS.
@@ -16,7 +16,7 @@ Construir la interfaz web *mobile-first* de **MyShelf** con **Next.js (App Route
   * [ ] Selector de grupo activo que actualice el contexto y recargue los datos del grupo seleccionado.
   * [ ] Vista de lista de mandado (`pendiente`) con acción rápida para pasar ítems a `comprado` o `en_inventario`.
   * [ ] Vista de inventario para consultar cantidades, alertas de caducidad, y crear, editar o eliminar ítems.
-  * [ ] Vista de análisis/resumen para revisar gasto total, categorías y alertas/hábitos.
+  * [ ] Vista de análisis/resumen para revisar gasto total, gasto de los últimos 30 días, estimado pendiente, conteos por estado, gasto por categoría, productos más comprados y alertas de caducidad.
 * [ ] **Implementar sincronización y estados de UX:** Refrescar datos tras `POST`, `PATCH` y `DELETE`, usar *polling* controlado limpiando el intervalo al desmontar la vista, y mostrar estados de **carga**, **vacío** y **error**.
 
 ## Cómo se junta al final
